@@ -9,7 +9,8 @@
           "*.html",
           "*.css",
           "painel.js",
-          "auth.js"
+          "auth.js",
+          "Imagens/**"
         ]
       }
     }
