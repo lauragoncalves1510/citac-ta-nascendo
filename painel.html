@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CITAC - Painel Principal</title>
+    <link rel="stylesheet" href="painel.css">
+    
+    <link href='https://fonts.googleapis.com/css?family=Inclusive+Sans' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Iceland' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Hepta+Slab' rel='stylesheet'>
+</head>
+<body>
+
+    <div class="dashboard-background"></div>
+
+    <button id="open-sidebar-btn" class="sidebar-open-btn" aria-label="Abrir Menu">
+        <span>&#9776;</span>
+    </button>
+
+    <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <label class="switch" title="Recolher Menu">
+                <input type="checkbox" id="sidebar-toggle" checked>
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-item" id="nav-novo-evento">
+                <button class="nav-link btn-modal" data-target="modal-cadastro-item">Novo evento +</button>
+            </div>
+            
+            <div class="nav-item" id="nav-seus-eventos">
+                <button class="nav-link dropdown-btn">Seus eventos &#9662;</button>
+                <div class="sub-menu" id="my-events-list">
+                    <span class="sub-menu-empty">Nenhum evento ainda</span>
+                </div>
+            </div>
+
+            <div class="nav-item" id="nav-novo-projeto">
+                <button class="nav-link btn-modal" data-target="modal-cadastro-projeto">Novo projeto +</button>
+            </div>
+
+            <div class="nav-item" id="nav-seus-projetos">
+                <button class="nav-link dropdown-btn">Seus projetos &#9662;</button>
+                <div class="sub-menu" id="my-projects-list">
+                    <span class="sub-menu-empty">Nenhum projeto ainda</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="user-profile-btn btn-modal" data-target="modal-perfil">
+                <div class="avatar-icon">&#128100;</div>
+                <div class="user-profile-meta">
+                    <span id="sidebar-user-name">Seu nome</span>
+                    <span id="sidebar-user-role" class="user-role-badge"></span>
+                </div>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-wrapper">
+        <header class="top-nav">
+            <a href="#" id="nav-view-toggle" class="top-link">PROJETOS</a>
+            
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Buscar projetos e eventos..." class="search-input">
+                <button id="search-btn" class="search-btn">BUSCAR &#128065;</button>
+            </div>
+
+            <div class="brand-logo-small">
+                <img src="Imagens/Gemini_Generated_Image_cf665ucf665ucf66-removebg-preview.png" alt="Logo CITAC">
+            </div>
+        </header>
+
+        <section class="dashboard-hero">
+            <h1 id="page-title" class="page-title">EVENTOS</h1>
+            
+            <div class="glass-card main-card">
+                <div class="card-info">
+                    <p>Seu evento e projetos de robótica em uma plataforma de divulgação</p>
+                </div>
+                <div class="card-image-placeholder">
+                    <span>&#128065;</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="cards-grid" id="events-grid">
+        </section>
+
+        <section class="cards-grid" id="projects-grid" style="display: none;">
+        </section>
+    </main>
+
+    <div id="modal-cadastro-item" class="modal-overlay">
+        <div class="login-card-modal">
+            <button class="modal-close-btn close-modal">&times;</button>
+            <h2 id="modal-item-title">NOVO EVENTO</h2>
+            
+            <form id="form-cadastro-evento" class="modal-form">
+                <div class="modal-input-group">
+                    <input type="text" id="evento-nome" placeholder="Nome do Evento" maxlength="255" required>
+                </div>
+
+                <div class="modal-input-group">
+                    <textarea id="evento-descricao" placeholder="Descrição Rápida..." rows="3" required></textarea>
+                </div>
+
+                <div class="modal-input-group">
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="file-upload">
+                    <img id="evento-image-preview" class="evento-preview-img" alt="Pré-visualização do evento">
+                </div>
+
+                <div id="evento-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
+
+                <button type="submit" id="btn-submit-evento" class="btn-modal-submit">Publicar</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-detalhe-evento" class="modal-overlay">
+        <div class="login-card-modal">
+            <button class="modal-close-btn close-modal">&times;</button>
+            <h2 id="detalhe-evento-titulo">EVENTO</h2>
+            <img id="detalhe-evento-imagem" class="evento-detail-img" alt="Imagem do evento">
+            <p id="detalhe-evento-descricao" class="evento-detail-desc"></p>
+            <p id="detalhe-evento-criador" class="evento-detail-meta"></p>
+            <button type="button" id="btn-delete-evento" class="btn-modal-danger" style="display: none;">Excluir Evento</button>
+        </div>
+    </div>
+
+    <div id="modal-cadastro-projeto" class="modal-overlay">
+        <div class="login-card-modal">
+            <button class="modal-close-btn close-modal">&times;</button>
+            <h2>NOVO PROJETO</h2>
+
+            <form id="form-cadastro-projeto" class="modal-form">
+                <div class="modal-input-group">
+                    <input type="text" id="projeto-nome" placeholder="Nome do Projeto" maxlength="255" required>
+                </div>
+
+                <div class="modal-input-group">
+                    <textarea id="projeto-descricao" placeholder="Descrição do Projeto..." rows="3" required></textarea>
+                </div>
+
+                <div class="modal-input-group">
+                    <textarea id="projeto-links" placeholder="Links do projeto (separados por vírgula ou linha)" rows="2"></textarea>
+                </div>
+
+                <div class="modal-input-group">
+                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="projeto-file-upload">
+                    <img id="projeto-image-preview" class="evento-preview-img" alt="Pré-visualização do projeto">
+                </div>
+
+                <div class="project-students-box">
+                    <p class="assoc-title">Associar Alunos ao Projeto:</p>
+                    <div id="projeto-alunos-list" class="project-students-selector">
+                        <span class="assoc-empty">Nenhum aluno associado ao seu perfil.</span>
+                    </div>
+                </div>
+
+                <div id="projeto-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
+
+                <button type="submit" id="btn-submit-projeto" class="btn-modal-submit">Publicar Projeto</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-detalhe-projeto" class="modal-overlay">
+        <div class="login-card-modal">
+            <button class="modal-close-btn close-modal">&times;</button>
+            <h2 id="detalhe-projeto-titulo">PROJETO</h2>
+            <img id="detalhe-projeto-imagem" class="evento-detail-img" alt="Imagem do projeto">
+            <p id="detalhe-projeto-descricao" class="evento-detail-desc"></p>
+            <div id="detalhe-projeto-links" class="project-links-list"></div>
+            <div class="project-team-box">
+                <p class="assoc-title">Professor e Alunos Associados:</p>
+                <div id="detalhe-projeto-equipe" class="project-team-list"></div>
+            </div>
+            <button type="button" id="btn-delete-projeto" class="btn-modal-danger" style="display: none;">Excluir Projeto</button>
+        </div>
+    </div>
+
+    <div id="modal-perfil" class="modal-overlay">
+        <div class="login-card-modal">
+            <button class="modal-close-btn close-modal">&times;</button>
+            <h2>PERFIL</h2>
+            <span id="profile-role-badge" class="user-role-badge"></span>
+
+            <div id="profile-visitor-notice" class="profile-associations" style="display: none;">
+                <p class="evento-detail-desc">
+                    Você está navegando como Visitante (somente leitura). Faça login ou cadastre-se para participar ou criar conteúdo.
+                </p>
+                <button type="button" id="btn-visitor-login" class="btn-modal-submit">Fazer Login / Criar Conta</button>
+            </div>
+            
+            <div id="profile-avatar-section" class="avatar-selection">
+                <p class="avatar-title">Escolha seu Avatar:</p>
+                <div class="avatars-grid">
+                    <div class="avatar-option selected">&#129302;</div>
+                    <div class="avatar-option">&#128187;</div>
+                    <div class="avatar-option">&#9881;</div>
+                </div>
+            </div>
+
+            <form id="profile-form" class="modal-form">
+                <div class="modal-input-group">
+                    <input type="text" id="profile-nome" placeholder="Seu Nome" maxlength="255" required>
+                </div>
+
+                <div class="modal-input-group">
+                    <input type="email" id="profile-email" placeholder="Seu Email" readonly>
+                </div>
+
+                <div class="modal-input-group">
+                    <input type="tel" id="profile-telefone" placeholder="Telefone (opcional)" maxlength="16">
+                </div>
+
+                <div id="profile-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
+
+                <button type="submit" class="btn-modal-submit">Salvar Alterações</button>
+                <button type="button" id="btn-logout" class="btn-modal-secondary">Sair da Conta</button>
+                <button type="button" id="btn-delete-account" class="btn-modal-danger">Excluir Minha Conta</button>
+            </form>
+
+            <div id="profile-associations-prof" class="profile-associations" style="display: none;">
+                <p class="assoc-title">Associar Alunos por E-mail:</p>
+                <form id="form-associar-aluno" class="assoc-inline-form">
+                    <input type="email" id="associar-aluno-email" placeholder="Email do aluno" required>
+                    <button type="submit" class="btn-assoc-add">Associar</button>
+                </form>
+                <div id="associar-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
+                <p class="assoc-title">Alunos Associados:</p>
+                <div id="professor-alunos-list" class="assoc-list"></div>
+            </div>
+
+            <div id="profile-associations-aluno" class="profile-associations" style="display: none;">
+                <p class="assoc-title">Professores Associados:</p>
+                <div id="aluno-professores-list" class="assoc-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="painel.js"></script>
+</body>
+</html>
