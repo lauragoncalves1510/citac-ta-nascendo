@@ -319,11 +319,6 @@
 
 }
 
-
-/* ========================================
-   RODAPÉ INTEGRADO AO FUNDO
-======================================== */
-
 .about-footer {
     width: 100%;
     min-height: 85px;
@@ -348,8 +343,6 @@
     z-index: 10;
 }
 
-/* Degradê suave no rodapé */
-
 .about-footer::before {
     top: 0;
     left: 0;
@@ -366,8 +359,6 @@
     pointer-events: none;
 }
 
-/* Texto do copyright */
-
 .about-footer p {
     position: relative;
     z-index: 1;
@@ -381,8 +372,6 @@
     letter-spacing: 1px;
 }
 
-/* Evita o efeito elástico de rolagem,
-   quando o navegador oferece suporte */
 
 html {
     background-color: #000000;
@@ -399,4 +388,37 @@ html {
     border-top: none;
     outline: none;
     box-shadow: none;
+}
+
+
+.about-page .btn-voltar {
+    color: #ffffff;
+    text-decoration: none;
+
+    font-family: 'Hepta Slab', serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+
+    transition: opacity 0.3s ease;
+}
+
+.about-page .btn-voltar:hover {
+    opacity: 0.8;
+}
+
+.about-page .btn-voltar:focus-visible {
+    outline: 2px solid #ffed9c;
+    outline-offset: 5px;
+}
+
+@media (max-width: 480px) {
+
+    .about-page .btn-voltar {
+        font-size: 15px;
+    }
+
+}
+
+.about-page [hidden] {
+    display: none !important;
 }

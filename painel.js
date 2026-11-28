@@ -4,27 +4,41 @@ document.addEventListener("DOMContentLoaded", () => {
     const sidebarToggle = document.getElementById("sidebar-toggle");
     const openSidebarBtn = document.getElementById("open-sidebar-btn");
 
-    sidebarToggle.addEventListener("change", () => {
-        if (!sidebarToggle.checked) {
-            sidebar.classList.add("collapsed");
-            document.body.classList.add("sidebar-collapsed");
-            openSidebarBtn.classList.add("visible");
-        }
-    });
+    function closeSidebar() {
+        sidebar.classList.add("collapsed");
+        document.body.classList.add("sidebar-collapsed");
+        openSidebarBtn.classList.add("visible");
+        sidebarToggle.checked = false;
+    }
 
-    openSidebarBtn.addEventListener("click", () => {
+    function openSidebar() {
         sidebar.classList.remove("collapsed");
         document.body.classList.remove("sidebar-collapsed");
         openSidebarBtn.classList.remove("visible");
         sidebarToggle.checked = true;
-    });
+    }
+
+    if (sidebarToggle) {
+        sidebarToggle.addEventListener("change", () => {
+            if (sidebarToggle.checked) {
+                openSidebar();
+            } else {
+                closeSidebar();
+            }
+        });
+    }
+
+    if (openSidebarBtn) {
+        openSidebarBtn.addEventListener("click", openSidebar);
+    }
 
     // 2. Dropdowns do Histórico
     const dropdownBtns = document.querySelectorAll(".dropdown-btn");
-    dropdownBtns.forEach(btn => {
+    dropdownBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
             const subMenu = btn.nextElementSibling;
-            subMenu.classList.toggle("open");
+            const isOpen = subMenu.classList.toggle("open");
+            btn.setAttribute("aria-expanded", String(isOpen));
         });
     });
 
@@ -33,7 +47,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const closeButtons = document.querySelectorAll(".close-modal");
     const overlays = document.querySelectorAll(".modal-overlay");
 
-    modalButtons.forEach(button => {
+    function closeModal(modal) {
+        if (modal) modal.classList.remove("active");
+    }
+
+    modalButtons.forEach((button) => {
         button.addEventListener("click", () => {
             const targetId = button.getAttribute("data-target");
             const targetModal = document.getElementById(targetId);
@@ -41,31 +59,44 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    closeButtons.forEach(button => {
+    closeButtons.forEach((button) => {
         button.addEventListener("click", () => {
-            button.closest(".modal-overlay").classList.remove("active");
+            closeModal(button.closest(".modal-overlay"));
         });
     });
 
-    overlays.forEach(overlay => {
+    overlays.forEach((overlay) => {
         overlay.addEventListener("click", (e) => {
-            if (e.target === overlay) overlay.classList.remove("active");
+            if (e.target === overlay) closeModal(overlay);
         });
     });
 
-    // 4. Barra de Pesquisa e Alternância de Página (Eventos / Projetos)
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            document.querySelectorAll(".modal-overlay.active").forEach(closeModal);
+        }
+    });
+
+    // 4. Barra de Pesquisa, Filtros e Alternância de Página (Eventos / Projetos)
     const searchBtn = document.getElementById("search-btn");
-    const searchContainer = document.querySelector(".search-container");
+    const searchContainer = document.getElementById("search-container");
     const searchInput = document.getElementById("search-input");
-    const navViewToggle = document.getElementById("nav-view-toggle");
+    const projectsNav = document.getElementById("projects-nav");
     const pageTitle = document.getElementById("page-title");
+    const cardsGrid = document.getElementById("cards-grid");
+    const emptyMessage = document.getElementById("empty-message");
+    const filterButtons = document.querySelectorAll(".filter-btn");
 
     // 5. Seleção de Avatares no Perfil
+    const sidebarAvatar = document.getElementById("sidebar-avatar");
     const avatarOptions = document.querySelectorAll(".avatar-option");
-    avatarOptions.forEach(option => {
+    avatarOptions.forEach((option) => {
         option.addEventListener("click", () => {
-            avatarOptions.forEach(opt => opt.classList.remove("selected"));
+            avatarOptions.forEach((opt) => opt.classList.remove("selected"));
             option.classList.add("selected");
+            if (sidebarAvatar) {
+                sidebarAvatar.textContent = option.textContent.trim();
+            }
         });
     });
 
@@ -79,6 +110,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const navNovoProjeto = document.getElementById("nav-novo-projeto");
     const navSeusEventos = document.getElementById("nav-seus-eventos");
     const navSeusProjetos = document.getElementById("nav-seus-projetos");
+    const navMinhasAtividades = document.getElementById("nav-minhas-atividades");
+    const myActivitiesBtn = document.getElementById("my-activities-btn");
     const profileAvatarSection = document.getElementById("profile-avatar-section");
     const profileVisitorNotice = document.getElementById("profile-visitor-notice");
     const btnVisitorLogin = document.getElementById("btn-visitor-login");
@@ -100,11 +133,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const alunoProfessoresList = document.getElementById("aluno-professores-list");
 
     // 7. Elementos do Sistema de Eventos
-    const eventsGrid = document.getElementById("events-grid");
     const myEventsList = document.getElementById("my-events-list");
     const formCadastroEvento = document.getElementById("form-cadastro-evento");
     const eventoNome = document.getElementById("evento-nome");
     const eventoDescricao = document.getElementById("evento-descricao");
+    const eventoDataInicio = document.getElementById("evento-data-inicio");
     const fileUpload = document.getElementById("file-upload");
     const eventoImagePreview = document.getElementById("evento-image-preview");
     const eventoFeedback = document.getElementById("evento-feedback");
@@ -119,7 +152,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const btnDeleteEvento = document.getElementById("btn-delete-evento");
 
     // 8. Elementos do Sistema de Projetos
-    const projectsGrid = document.getElementById("projects-grid");
     const myProjectsList = document.getElementById("my-projects-list");
     const modalCadastroProjeto = document.getElementById("modal-cadastro-projeto");
     const formCadastroProjeto = document.getElementById("form-cadastro-projeto");
@@ -143,6 +175,9 @@ document.addEventListener("DOMContentLoaded", () => {
     let currentUser = null;
     let isVisitorMode = isVisitorParam;
     let currentView = "eventos";
+    let currentFilter = "todos";
+    let cachedEvents = [];
+    let cachedProjects = [];
     let selectedEventImageDataUrl = null;
     let selectedEventId = null;
     let selectedProjectImageDataUrl = null;
@@ -161,23 +196,149 @@ document.addEventListener("DOMContentLoaded", () => {
         el.className = "modal-feedback";
     }
 
+    function updateFilterOptions() {
+        if (filterButtons.length < 3) return;
+
+        if (currentView === "projetos") {
+            filterButtons[0].textContent = "Todos";
+            filterButtons[0].dataset.filter = "todos";
+
+            filterButtons[1].textContent = "Em andamento";
+            filterButtons[1].dataset.filter = "andamento";
+
+            filterButtons[2].textContent = "Concluídos";
+            filterButtons[2].dataset.filter = "concluido";
+        } else {
+            filterButtons[0].textContent = "Todos";
+            filterButtons[0].dataset.filter = "todos";
+
+            filterButtons[1].textContent = "Próximos";
+            filterButtons[1].dataset.filter = "proximo";
+
+            filterButtons[2].textContent = "Encerrados";
+            filterButtons[2].dataset.filter = "encerrado";
+        }
+
+        currentFilter = "todos";
+        filterButtons.forEach((button) => {
+            button.classList.toggle("active", button.dataset.filter === "todos");
+        });
+    }
+
+    function createCard(item, type) {
+        const card = document.createElement("article");
+        card.className = "project-card";
+        card.tabIndex = 0;
+
+        const imageArea = document.createElement("div");
+        imageArea.className = "project-card-image";
+
+        if (item.imagem && item.imagem.startsWith("data:image/")) {
+            const image = document.createElement("img");
+            image.src = item.imagem;
+            image.alt = `Imagem de ${item.nome}`;
+            imageArea.appendChild(image);
+        } else {
+            imageArea.textContent = "▧";
+        }
+
+        const info = document.createElement("div");
+        info.className = "project-card-info";
+
+        const badge = document.createElement("span");
+        badge.className = "project-card-type";
+        badge.textContent = type === "projeto" ? "PROJETO" : "EVENTO";
+
+        const title = document.createElement("h3");
+        title.textContent = item.nome;
+
+        const description = document.createElement("p");
+        description.textContent = item.descricao || "Sem descrição.";
+
+        info.append(badge, title, description);
+        card.append(imageArea, info);
+
+        const openHandler = () => {
+            if (type === "projeto") {
+                openProjectDetail(item);
+            } else {
+                openEventDetail(item);
+            }
+        };
+
+        card.addEventListener("click", openHandler);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                openHandler();
+            }
+        });
+
+        return card;
+    }
+
+    function renderActiveGrid() {
+        if (!cardsGrid) return;
+        cardsGrid.replaceChildren();
+
+        const today = new Date().toISOString().slice(0, 10);
+
+        if (currentView === "projetos") {
+            const filtered = cachedProjects.filter((projeto) => {
+                if (currentFilter === "todos") return true;
+                const tipo = (projeto.tipo_de_projeto || "").toLowerCase();
+                if (currentFilter === "concluido") {
+                    return tipo.includes("conclu");
+                }
+                return !tipo.includes("conclu");
+            });
+
+            filtered.forEach((projeto) => {
+                cardsGrid.appendChild(createCard(projeto, "projeto"));
+            });
+
+            if (emptyMessage) {
+                emptyMessage.textContent = "Nenhum projeto encontrado.";
+                emptyMessage.hidden = filtered.length > 0;
+            }
+        } else {
+            const filtered = cachedEvents.filter((evento) => {
+                if (currentFilter === "todos") return true;
+                const dataInicio = typeof evento.data_inicio === "string"
+                    ? evento.data_inicio.slice(0, 10)
+                    : "";
+                if (currentFilter === "encerrado") {
+                    return Boolean(dataInicio) && dataInicio < today;
+                }
+                return !dataInicio || dataInicio >= today;
+            });
+
+            filtered.forEach((evento) => {
+                cardsGrid.appendChild(createCard(evento, "evento"));
+            });
+
+            if (emptyMessage) {
+                emptyMessage.textContent = "Nenhum evento encontrado.";
+                emptyMessage.hidden = filtered.length > 0;
+            }
+        }
+    }
+
     function setActiveView(view) {
         currentView = view === "projetos" ? "projetos" : "eventos";
         if (currentView === "projetos") {
             pageTitle.textContent = "PROJETOS";
-            navViewToggle.textContent = "EVENTOS";
-            eventsGrid.style.display = "none";
-            projectsGrid.style.display = "grid";
+            if (projectsNav) projectsNav.textContent = "EVENTOS";
         } else {
             pageTitle.textContent = "EVENTOS";
-            navViewToggle.textContent = "PROJETOS";
-            projectsGrid.style.display = "none";
-            eventsGrid.style.display = "grid";
+            if (projectsNav) projectsNav.textContent = "PROJETOS";
         }
+        updateFilterOptions();
+        renderActiveGrid();
     }
 
-    if (navViewToggle) {
-        navViewToggle.addEventListener("click", (e) => {
+    if (projectsNav) {
+        projectsNav.addEventListener("click", (e) => {
             e.preventDefault();
             const nextView = currentView === "eventos" ? "projetos" : "eventos";
             setActiveView(nextView);
@@ -190,6 +351,15 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
+    filterButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+            currentFilter = button.dataset.filter || "todos";
+            filterButtons.forEach((filter) => filter.classList.remove("active"));
+            button.classList.add("active");
+            renderActiveGrid();
+        });
+    });
+
     function applyVisitorMode() {
         isVisitorMode = true;
         currentUser = { id: null, nome: "Visitante", tipo: "visitante" };
@@ -197,10 +367,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (sidebarUserRole) sidebarUserRole.textContent = "Visitante";
         if (profileRoleBadge) profileRoleBadge.textContent = "Modo Visitante";
 
-        if (navNovoEvento) navNovoEvento.style.display = "none";
-        if (navNovoProjeto) navNovoProjeto.style.display = "none";
-        if (navSeusEventos) navSeusEventos.style.display = "none";
-        if (navSeusProjetos) navSeusProjetos.style.display = "none";
+        if (navNovoEvento) navNovoEvento.hidden = true;
+        if (navNovoProjeto) navNovoProjeto.hidden = true;
+        if (navSeusEventos) navSeusEventos.hidden = true;
+        if (navSeusProjetos) navSeusProjetos.hidden = true;
+        if (navMinhasAtividades) navMinhasAtividades.hidden = true;
 
         if (profileAvatarSection) profileAvatarSection.style.display = "none";
         if (profileForm) profileForm.style.display = "none";
@@ -237,16 +408,36 @@ document.addEventListener("DOMContentLoaded", () => {
         if (profileAvatarSection) profileAvatarSection.style.display = "";
         if (profileForm) profileForm.style.display = "";
 
-        // Apenas professores podem criar eventos e projetos
-        if (usuario.tipo === "aluno") {
-            if (navNovoEvento) navNovoEvento.style.display = "none";
-            if (navNovoProjeto) navNovoProjeto.style.display = "none";
-            if (profileAssociationsProf) profileAssociationsProf.style.display = "none";
-            if (profileAssociationsAluno) profileAssociationsAluno.style.display = "flex";
-        } else {
+        const isProfessor = usuario.tipo === "professor";
+        document.querySelectorAll(".teacher-only").forEach((el) => {
+            el.hidden = !isProfessor;
+        });
+        document.querySelectorAll(".student-only").forEach((el) => {
+            el.hidden = isProfessor;
+        });
+
+        if (navSeusEventos) navSeusEventos.hidden = false;
+        if (navSeusProjetos) navSeusProjetos.hidden = false;
+
+        if (isProfessor) {
             if (profileAssociationsProf) profileAssociationsProf.style.display = "flex";
             if (profileAssociationsAluno) profileAssociationsAluno.style.display = "none";
+        } else {
+            if (profileAssociationsProf) profileAssociationsProf.style.display = "none";
+            if (profileAssociationsAluno) profileAssociationsAluno.style.display = "flex";
         }
+    }
+
+    if (myActivitiesBtn) {
+        myActivitiesBtn.addEventListener("click", () => {
+            const subMenu = navSeusProjetos?.querySelector(".sub-menu");
+            const dropdownBtn = navSeusProjetos?.querySelector(".dropdown-btn");
+            if (subMenu && dropdownBtn) {
+                subMenu.classList.add("open");
+                dropdownBtn.setAttribute("aria-expanded", "true");
+            }
+            setActiveView("projetos");
+        });
     }
 
     // ==================== ASSOCIAÇÕES PROFESSOR <-> ALUNO ====================
@@ -438,46 +629,6 @@ document.addEventListener("DOMContentLoaded", () => {
         modalDetalheEvento.classList.add("active");
     }
 
-    function renderEventsGrid(eventos) {
-        if (!eventsGrid) return;
-        eventsGrid.replaceChildren();
-
-        if (!eventos || eventos.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "glass-card empty-events-msg";
-            empty.textContent = "Nenhum evento cadastrado ainda.";
-            eventsGrid.appendChild(empty);
-            return;
-        }
-
-        eventos.forEach((evento) => {
-            const card = document.createElement("article");
-            card.className = "glass-card grid-card";
-
-            if (evento.imagem && evento.imagem.startsWith("data:image/")) {
-                card.style.backgroundImage = `url("${evento.imagem}")`;
-            }
-
-            const overlay = document.createElement("div");
-            overlay.className = "card-overlay";
-
-            const title = document.createElement("h3");
-            title.textContent = evento.nome;
-            overlay.appendChild(title);
-
-            if (evento.descricao) {
-                const desc = document.createElement("p");
-                desc.className = "card-desc";
-                desc.textContent = evento.descricao;
-                overlay.appendChild(desc);
-            }
-
-            card.appendChild(overlay);
-            card.addEventListener("click", () => openEventDetail(evento));
-            eventsGrid.appendChild(card);
-        });
-    }
-
     function renderMyEventsSidebar(eventos) {
         if (!myEventsList) return;
         myEventsList.replaceChildren();
@@ -510,7 +661,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(url);
             if (!response.ok) return;
             const data = await response.json();
-            renderEventsGrid(data.eventos || []);
+            cachedEvents = data.eventos || [];
+            if (currentView === "eventos") {
+                renderActiveGrid();
+            }
         } catch {
             // Silencioso em modo offline/demo
         }
@@ -609,46 +763,6 @@ document.addEventListener("DOMContentLoaded", () => {
         modalDetalheProjeto.classList.add("active");
     }
 
-    function renderProjectsGrid(projetos) {
-        if (!projectsGrid) return;
-        projectsGrid.replaceChildren();
-
-        if (!projetos || projetos.length === 0) {
-            const empty = document.createElement("div");
-            empty.className = "glass-card empty-events-msg";
-            empty.textContent = "Nenhum projeto cadastrado ainda.";
-            projectsGrid.appendChild(empty);
-            return;
-        }
-
-        projetos.forEach((projeto) => {
-            const card = document.createElement("article");
-            card.className = "glass-card grid-card";
-
-            if (projeto.imagem && projeto.imagem.startsWith("data:image/")) {
-                card.style.backgroundImage = `url("${projeto.imagem}")`;
-            }
-
-            const overlay = document.createElement("div");
-            overlay.className = "card-overlay";
-
-            const title = document.createElement("h3");
-            title.textContent = projeto.nome;
-            overlay.appendChild(title);
-
-            if (projeto.descricao) {
-                const desc = document.createElement("p");
-                desc.className = "card-desc";
-                desc.textContent = projeto.descricao;
-                overlay.appendChild(desc);
-            }
-
-            card.appendChild(overlay);
-            card.addEventListener("click", () => openProjectDetail(projeto));
-            projectsGrid.appendChild(card);
-        });
-    }
-
     function renderMyProjectsSidebar(projetos) {
         if (!myProjectsList) return;
         myProjectsList.replaceChildren();
@@ -681,7 +795,10 @@ document.addEventListener("DOMContentLoaded", () => {
             const response = await fetch(url);
             if (!response.ok) return;
             const data = await response.json();
-            renderProjectsGrid(data.projetos || []);
+            cachedProjects = data.projetos || [];
+            if (currentView === "projetos") {
+                renderActiveGrid();
+            }
         } catch {
             // Silencioso
         }
@@ -713,8 +830,8 @@ document.addEventListener("DOMContentLoaded", () => {
                 }
                 return;
             }
-            searchContainer.classList.toggle("active");
-            if (searchContainer.classList.contains("active")) {
+            const isActive = searchContainer.classList.toggle("active");
+            if (isActive) {
                 searchInput.focus();
             } else {
                 searchInput.value = "";
@@ -731,6 +848,15 @@ document.addEventListener("DOMContentLoaded", () => {
                 loadProjects(query);
             } else {
                 loadEvents(query);
+            }
+        });
+
+        searchInput.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                searchInput.value = "";
+                searchContainer.classList.remove("active");
+                loadEvents();
+                loadProjects();
             }
         });
     }
@@ -791,14 +917,19 @@ document.addEventListener("DOMContentLoaded", () => {
             btnSubmitEvento.textContent = "Publicando...";
 
             try {
+                const payload = {
+                    nome: eventoNome.value,
+                    descricao: eventoDescricao.value,
+                    imagem: selectedEventImageDataUrl
+                };
+                if (eventoDataInicio && eventoDataInicio.value) {
+                    payload.data_inicio = eventoDataInicio.value;
+                }
+
                 const response = await fetch("/api/eventos", {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        nome: eventoNome.value,
-                        descricao: eventoDescricao.value,
-                        imagem: selectedEventImageDataUrl
-                    })
+                    body: JSON.stringify(payload)
                 });
 
                 const data = await response.json().catch(() => ({}));

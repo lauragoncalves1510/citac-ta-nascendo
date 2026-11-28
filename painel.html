@@ -4,126 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CITAC - Painel Principal</title>
+
     <link rel="stylesheet" href="painel.css">
-    
-    <link href='https://fonts.googleapis.com/css?family=Inclusive+Sans' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Iceland' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Hepta+Slab' rel='stylesheet'>
+
+    <link href="https://fonts.googleapis.com/css?family=Inclusive+Sans" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Iceland" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Hepta+Slab" rel="stylesheet">
 </head>
+
 <body>
 
     <div class="dashboard-background"></div>
 
-    <button id="open-sidebar-btn" class="sidebar-open-btn" aria-label="Abrir Menu">
-        <span>&#9776;</span>
+    <button id="open-sidebar-btn" class="sidebar-open-btn"
+        aria-label="Abrir menu lateral" title="Abrir menu">
+        ☰
     </button>
 
     <aside id="sidebar" class="sidebar">
+
         <div class="sidebar-header">
-            <label class="switch" title="Recolher Menu">
+            <label class="switch" title="Recolher menu">
                 <input type="checkbox" id="sidebar-toggle" checked>
                 <span class="slider round"></span>
             </label>
         </div>
 
-        <nav class="sidebar-nav">
-            <div class="nav-item" id="nav-novo-evento">
-                <button class="nav-link btn-modal" data-target="modal-cadastro-item">Novo evento +</button>
+        <nav class="sidebar-nav" aria-label="Menu principal">
+
+            <div class="nav-item teacher-only" id="nav-novo-evento">
+                <button class="nav-link btn-modal"
+                    data-target="modal-cadastro-item">
+                    Novo evento +
+                </button>
             </div>
-            
+
             <div class="nav-item" id="nav-seus-eventos">
-                <button class="nav-link dropdown-btn">Seus eventos &#9662;</button>
+                <button class="nav-link dropdown-btn" aria-expanded="false">
+                    Seus eventos <span>⌄</span>
+                </button>
+
                 <div class="sub-menu" id="my-events-list">
                     <span class="sub-menu-empty">Nenhum evento ainda</span>
                 </div>
             </div>
 
-            <div class="nav-item" id="nav-novo-projeto">
-                <button class="nav-link btn-modal" data-target="modal-cadastro-projeto">Novo projeto +</button>
+            <div class="nav-item teacher-only" id="nav-novo-projeto">
+                <button class="nav-link btn-modal"
+                    data-target="modal-cadastro-projeto">
+                    Novo projeto +
+                </button>
             </div>
 
             <div class="nav-item" id="nav-seus-projetos">
-                <button class="nav-link dropdown-btn">Seus projetos &#9662;</button>
+                <button class="nav-link dropdown-btn" aria-expanded="false">
+                    Seus projetos <span>⌄</span>
+                </button>
+
                 <div class="sub-menu" id="my-projects-list">
                     <span class="sub-menu-empty">Nenhum projeto ainda</span>
                 </div>
             </div>
+
+            <div class="nav-item student-only" id="nav-minhas-atividades">
+                <button class="nav-link" id="my-activities-btn">
+                    Minhas atividades
+                </button>
+            </div>
+
         </nav>
 
         <div class="sidebar-footer">
-            <button class="user-profile-btn btn-modal" data-target="modal-perfil">
-                <div class="avatar-icon">&#128100;</div>
+            <button class="user-profile-btn btn-modal"
+                data-target="modal-perfil">
+
+                <div class="avatar-icon" id="sidebar-avatar">👤</div>
                 <div class="user-profile-meta">
                     <span id="sidebar-user-name">Seu nome</span>
                     <span id="sidebar-user-role" class="user-role-badge"></span>
                 </div>
+
             </button>
         </div>
+
     </aside>
 
+
     <main class="main-wrapper">
+
         <header class="top-nav">
-            <a href="#" id="nav-view-toggle" class="top-link">PROJETOS</a>
-            
-            <div class="search-container">
-                <input type="text" id="search-input" placeholder="Buscar projetos e eventos..." class="search-input">
-                <button id="search-btn" class="search-btn">BUSCAR &#128065;</button>
+
+            <button class="top-link" id="projects-nav">
+                PROJETOS
+            </button>
+
+            <div class="search-container" id="search-container">
+
+                <input
+                    type="search"
+                    id="search-input"
+                    class="search-input"
+                    placeholder="Buscar projetos e eventos..."
+                    aria-label="Buscar projetos e eventos"
+                >
+
+                <button id="search-btn" class="search-btn"
+                    aria-label="Abrir ou fechar busca">
+                    BUSCAR <span>⌕</span>
+                </button>
+
             </div>
+
+            <a class="top-link" id="about-nav" href="sobre-nos.html?origem=painel">
+                SOBRE NÓS
+            </a>
 
             <div class="brand-logo-small">
-                <img src="Imagens/Gemini_Generated_Image_cf665ucf665ucf66-removebg-preview.png" alt="Logo CITAC">
+                <img
+                    src="Imagens/Gemini_Generated_Image_cf665ucf665ucf66-removebg-preview.png"
+                    alt="Logo CITAC"
+                >
             </div>
+
         </header>
 
-        <section class="dashboard-hero">
-            <h1 id="page-title" class="page-title">EVENTOS</h1>
-            
-            <div class="glass-card main-card">
-                <div class="card-info">
-                    <p>Seu evento e projetos de robótica em uma plataforma de divulgação</p>
+
+        <section id="content-page">
+
+            <section class="dashboard-hero">
+
+                <h1 class="page-title" id="page-title">EVENTOS</h1>
+
+                <div class="glass-card main-card">
+
+                    <div class="card-info">
+                        <p>
+                            Seu evento e projetos de robótica
+                            em uma plataforma de divulgação.
+                        </p>
+                    </div>
+
+                    <div class="card-image-placeholder">
+                        <span>▧</span>
+                    </div>
+
                 </div>
-                <div class="card-image-placeholder">
-                    <span>&#128065;</span>
-                </div>
+
+            </section>
+
+
+            <div class="content-filter" id="content-filter">
+
+                <button class="filter-btn active" data-filter="todos">
+                    Todos
+                </button>
+
+                <button class="filter-btn" data-filter="proximo">
+                    Próximos
+                </button>
+
+                <button class="filter-btn" data-filter="encerrado">
+                    Encerrados
+                </button>
+
             </div>
+
+
+            <section class="cards-grid" id="cards-grid"
+                aria-live="polite">
+            </section>
+
+            <p class="empty-message" id="empty-message" hidden>
+                Nenhum resultado encontrado.
+            </p>
+
         </section>
 
-        <section class="cards-grid" id="events-grid">
-        </section>
-
-        <section class="cards-grid" id="projects-grid" style="display: none;">
-        </section>
     </main>
 
+
+    <!-- MODAL: NOVO EVENTO -->
     <div id="modal-cadastro-item" class="modal-overlay">
+
         <div class="login-card-modal">
-            <button class="modal-close-btn close-modal">&times;</button>
+
+            <button class="modal-close-btn close-modal"
+                aria-label="Fechar">&times;</button>
+
             <h2 id="modal-item-title">NOVO EVENTO</h2>
-            
-            <form id="form-cadastro-evento" class="modal-form">
+
+            <form class="modal-form" id="form-cadastro-evento">
+
                 <div class="modal-input-group">
-                    <input type="text" id="evento-nome" placeholder="Nome do Evento" maxlength="255" required>
+                    <input
+                        type="text"
+                        id="evento-nome"
+                        placeholder="Nome do Evento"
+                        maxlength="255"
+                        required
+                    >
                 </div>
 
                 <div class="modal-input-group">
-                    <textarea id="evento-descricao" placeholder="Descrição Rápida..." rows="3" required></textarea>
+                    <textarea
+                        id="evento-descricao"
+                        placeholder="Conte um pouco sobre o evento..."
+                        rows="4"
+                        required
+                    ></textarea>
                 </div>
 
                 <div class="modal-input-group">
-                    <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="file-upload">
+                    <label for="evento-data-inicio">Data do evento (opcional)</label>
+                    <input
+                        type="date"
+                        id="evento-data-inicio"
+                    >
+                </div>
+
+                <div class="modal-input-group">
+                    <label for="file-upload">Imagem da publicação (opcional)</label>
+                    <input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp,image/gif"
+                        id="file-upload"
+                    >
                     <img id="evento-image-preview" class="evento-preview-img" alt="Pré-visualização do evento">
                 </div>
 
                 <div id="evento-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
 
-                <button type="submit" id="btn-submit-evento" class="btn-modal-submit">Publicar</button>
+                <button type="submit" id="btn-submit-evento" class="btn-modal-submit">
+                    Publicar
+                </button>
+
             </form>
+
         </div>
+
     </div>
 
+
+    <!-- MODAL: DETALHE DO EVENTO -->
     <div id="modal-detalhe-evento" class="modal-overlay">
         <div class="login-card-modal">
-            <button class="modal-close-btn close-modal">&times;</button>
+            <button class="modal-close-btn close-modal" aria-label="Fechar">&times;</button>
             <h2 id="detalhe-evento-titulo">EVENTO</h2>
             <img id="detalhe-evento-imagem" class="evento-detail-img" alt="Imagem do evento">
             <p id="detalhe-evento-descricao" class="evento-detail-desc"></p>
@@ -132,9 +257,11 @@
         </div>
     </div>
 
+
+    <!-- MODAL: NOVO PROJETO -->
     <div id="modal-cadastro-projeto" class="modal-overlay">
         <div class="login-card-modal">
-            <button class="modal-close-btn close-modal">&times;</button>
+            <button class="modal-close-btn close-modal" aria-label="Fechar">&times;</button>
             <h2>NOVO PROJETO</h2>
 
             <form id="form-cadastro-projeto" class="modal-form">
@@ -151,6 +278,7 @@
                 </div>
 
                 <div class="modal-input-group">
+                    <label for="projeto-file-upload">Imagem do projeto (opcional)</label>
                     <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" id="projeto-file-upload">
                     <img id="projeto-image-preview" class="evento-preview-img" alt="Pré-visualização do projeto">
                 </div>
@@ -169,9 +297,11 @@
         </div>
     </div>
 
+
+    <!-- MODAL: DETALHE DO PROJETO -->
     <div id="modal-detalhe-projeto" class="modal-overlay">
         <div class="login-card-modal">
-            <button class="modal-close-btn close-modal">&times;</button>
+            <button class="modal-close-btn close-modal" aria-label="Fechar">&times;</button>
             <h2 id="detalhe-projeto-titulo">PROJETO</h2>
             <img id="detalhe-projeto-imagem" class="evento-detail-img" alt="Imagem do projeto">
             <p id="detalhe-projeto-descricao" class="evento-detail-desc"></p>
@@ -184,9 +314,15 @@
         </div>
     </div>
 
+
+    <!-- MODAL DE PERFIL -->
     <div id="modal-perfil" class="modal-overlay">
+
         <div class="login-card-modal">
-            <button class="modal-close-btn close-modal">&times;</button>
+
+            <button class="modal-close-btn close-modal"
+                aria-label="Fechar">&times;</button>
+
             <h2>PERFIL</h2>
             <span id="profile-role-badge" class="user-role-badge"></span>
 
@@ -196,34 +332,68 @@
                 </p>
                 <button type="button" id="btn-visitor-login" class="btn-modal-submit">Fazer Login / Criar Conta</button>
             </div>
-            
+
             <div id="profile-avatar-section" class="avatar-selection">
-                <p class="avatar-title">Escolha seu Avatar:</p>
+
+                <p class="avatar-title">Escolha seu avatar:</p>
+
                 <div class="avatars-grid">
-                    <div class="avatar-option selected">&#129302;</div>
-                    <div class="avatar-option">&#128187;</div>
-                    <div class="avatar-option">&#9881;</div>
+
+                    <button type="button" class="avatar-option selected">👤</button>
+                    <button type="button" class="avatar-option">🤖</button>
+                    <button type="button" class="avatar-option">💻</button>
+                    <button type="button" class="avatar-option">⚙️</button>
+
                 </div>
+
             </div>
 
-            <form id="profile-form" class="modal-form">
+            <form class="modal-form" id="profile-form">
+
                 <div class="modal-input-group">
-                    <input type="text" id="profile-nome" placeholder="Seu Nome" maxlength="255" required>
+                    <input
+                        type="text"
+                        id="profile-nome"
+                        placeholder="Seu nome"
+                        maxlength="255"
+                        required
+                    >
                 </div>
 
                 <div class="modal-input-group">
-                    <input type="email" id="profile-email" placeholder="Seu Email" readonly>
+                    <input
+                        type="email"
+                        id="profile-email"
+                        placeholder="Seu e-mail"
+                        readonly
+                    >
                 </div>
 
                 <div class="modal-input-group">
-                    <input type="tel" id="profile-telefone" placeholder="Telefone (opcional)" maxlength="16">
+                    <input
+                        type="tel"
+                        id="profile-telefone"
+                        placeholder="Telefone (opcional)"
+                        maxlength="16"
+                    >
                 </div>
 
                 <div id="profile-feedback" class="modal-feedback" role="alert" aria-live="polite"></div>
 
-                <button type="submit" class="btn-modal-submit">Salvar Alterações</button>
-                <button type="button" id="btn-logout" class="btn-modal-secondary">Sair da Conta</button>
-                <button type="button" id="btn-delete-account" class="btn-modal-danger">Excluir Minha Conta</button>
+                <button type="submit" class="btn-modal-submit">
+                    Salvar alterações
+                </button>
+
+                <button type="button" class="btn-modal-secondary"
+                    id="btn-logout">
+                    Sair da conta
+                </button>
+
+                <button type="button" class="btn-modal-danger"
+                    id="btn-delete-account">
+                    Excluir minha conta
+                </button>
+
             </form>
 
             <div id="profile-associations-prof" class="profile-associations" style="display: none;">
@@ -241,9 +411,13 @@
                 <p class="assoc-title">Professores Associados:</p>
                 <div id="aluno-professores-list" class="assoc-list"></div>
             </div>
+
         </div>
+
     </div>
 
+
     <script src="painel.js"></script>
+
 </body>
 </html>

@@ -1,16 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-br">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>CITAC - Login</title>
+
     <link rel="stylesheet" href="login.css">
-    
-    <!-- Fontes do Google (Mesmas do index.html) -->
-    <link href='https://fonts.googleapis.com/css?family=Inclusive+Sans' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Iceland' rel='stylesheet'>
-    <link href='https://fonts.googleapis.com/css?family=Hepta+Slab' rel='stylesheet'>
+
+    <link href="https://fonts.googleapis.com/css?family=Inclusive+Sans" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Iceland" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Hepta+Slab" rel="stylesheet">
 </head>
+
 <body>
 
     <div class="hero-background-inverted"></div>
@@ -22,25 +25,46 @@
     </header>
 
     <main class="login-container">
-        
+
         <div class="brand-section">
+
             <h1 class="brand-title">CITAC</h1>
-            <img src="Imagens/Gemini_Generated_Image_cf665ucf665ucf66-removebg-preview.png" alt="Logo CITAC" class="brand-logo">
+
+            <img
+                src="Imagens/Gemini_Generated_Image_cf665ucf665ucf66-removebg-preview.png"
+                alt="Logo CITAC"
+                class="brand-logo"
+            >
+
         </div>
 
         <div class="login-card">
-            
+
             <button type="button" class="btn-google">
-                <svg class="google-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+
+                <svg
+                    class="google-icon"
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 48 48"
+                    aria-hidden="true"
+                >
+
                     <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+
                     <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+
                     <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+
                     <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+
                 </svg>
+
                 <span>ENTRAR COM GOOGLE</span>
+
             </button>
 
-            <form id="login-form" class="login-form" data-auth-mode="login">
+            <form class="login-form" id="loginForm" data-auth-mode="login">
+
                 <div class="role-selector three-cols" role="group" aria-label="Tipo de conta">
                     <button type="button" class="role-option active" data-role="aluno" aria-pressed="true">Aluno</button>
                     <button type="button" class="role-option" data-role="professor" aria-pressed="false">Professor</button>
@@ -49,34 +73,122 @@
                 <input type="hidden" name="tipo" id="account-type" value="aluno">
 
                 <div class="input-group auth-cred-group">
-                    <input type="email" name="email" placeholder="Email" required autocomplete="email">
+
+                    <label for="email">E-mail</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Digite seu e-mail"
+                        autocomplete="username"
+                        required
+                    >
+
                 </div>
 
                 <div class="input-group auth-cred-group">
-                    <input type="password" name="senha" placeholder="Senha" required autocomplete="current-password">
+
+                    <label for="senha">Senha</label>
+
+                    <div class="password-wrapper">
+
+                        <input
+                            type="password"
+                            id="senha"
+                            name="senha"
+                            placeholder="Digite sua senha"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Mostrar senha"
+                            aria-pressed="false"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
                 </div>
+
+                <a
+                    href="#"
+                    class="forgot-password auth-cred-group"
+                    id="forgotPassword"
+                >
+                    Esqueceu sua senha?
+                </a>
 
                 <p id="visitor-hint" class="visitor-hint" style="display: none;">
                     Modo visitante: visualize eventos, projetos e fotos sem criar conta.
                 </p>
 
-                <div id="auth-feedback" class="auth-feedback" role="alert" aria-live="polite"></div>
+                <div
+                    id="auth-feedback"
+                    class="auth-feedback"
+                    role="alert"
+                    aria-live="polite"
+                ></div>
 
-                <button type="submit" class="btn-submit">Entrar</button>
+                <button type="submit" class="btn-submit">
+                    Entrar
+                </button>
+
             </form>
 
-            <p class="switch-auth">
-                Não tem uma conta? <a href="cadastro.html">Cadastre-se</a>
-            </p>
-
-            <a href="painel.html?visitante=1" class="btn-demo" title="Entrar como visitante">
-                <span>👽 Entrar como Visitante</span>
+            <a href="painel.html?visitante=1" class="btn-demo">
+                Acesso de demonstração
             </a>
+
+            <p class="switch-auth">
+                Ainda não tem uma conta?
+                <a href="cadastro.html">Cadastre-se</a>
+            </p>
 
         </div>
 
     </main>
 
     <script src="auth.js"></script>
+    <script>
+        const campoSenha = document.getElementById("senha");
+        const botaoSenha = document.getElementById("togglePassword");
+        const recuperarSenha = document.getElementById("forgotPassword");
+        const feedback = document.getElementById("auth-feedback");
+
+        if (botaoSenha && campoSenha) {
+            botaoSenha.addEventListener("click", function () {
+                const senhaVisivel = campoSenha.type === "text";
+
+                if (senhaVisivel) {
+                    campoSenha.type = "password";
+                    botaoSenha.textContent = "Mostrar";
+                    botaoSenha.setAttribute("aria-label", "Mostrar senha");
+                    botaoSenha.setAttribute("aria-pressed", "false");
+                } else {
+                    campoSenha.type = "text";
+                    botaoSenha.textContent = "Ocultar";
+                    botaoSenha.setAttribute("aria-label", "Ocultar senha");
+                    botaoSenha.setAttribute("aria-pressed", "true");
+                }
+            });
+        }
+
+        if (recuperarSenha && feedback) {
+            recuperarSenha.addEventListener("click", function (event) {
+                event.preventDefault();
+                feedback.textContent =
+                    "Entre em contato com a coordenação do CITAC para redefinir sua senha.";
+                feedback.className = "auth-feedback success";
+            });
+        }
+    </script>
+
 </body>
+
 </html>
