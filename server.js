@@ -25,7 +25,8 @@ const BLOCKED_STATIC_PATHS = new Set([
     '/package.json',
     '/package-lock.json',
     '/server.js',
-    '/db.js'
+    '/db.js',
+    '/vercel.json'
 ]);
 
 app.use(express.json({ limit: '5mb' }));
@@ -39,6 +40,25 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static(path.join(__dirname)));
+
+// Garante que as colunas existam no banco antes de processar rotas /api na Vercel
+let dbInitialized = false;
+async function initDbOnce() {
+    if (!dbInitialized) {
+        await ensureAuthColumns();
+        dbInitialized = true;
+    }
+}
+
+app.use('/api', async (req, res, next) => {
+    try {
+        await initDbOnce();
+        return next();
+    } catch (err) {
+        console.error('Erro ao conectar/inicializar o banco:', err);
+        return res.status(500).json({ erro: 'Falha na conexão com o banco de dados.' });
+    }
+});
 
 function resolveAccountTable(tipo) {
     if (typeof tipo !== 'string' || !Object.prototype.hasOwnProperty.call(ACCOUNT_TABLES, tipo)) {
@@ -822,14 +842,18 @@ app.delete('/api/projetos/:id', requireAuth, async (req, res) => {
     }
 });
 
-async function start() {
-    await ensureAuthColumns();
-    app.listen(PORT, () => {
-        console.log(`Servidor CITAC rodando em http://localhost:${PORT}`);
-    });
+// Executa app.listen apenas localmente; na Vercel o app é exportado como Serverless Function
+if (require.main === module) {
+    initDbOnce()
+        .then(() => {
+            app.listen(PORT, () => {
+                console.log(`Servidor CITAC rodando em http://localhost:${PORT}`);
+            });
+        })
+        .catch((err) => {
+            console.error('Falha ao iniciar o servidor:', err);
+            process.exit(1);
+        });
 }
 
-start().catch((err) => {
-    console.error('Falha ao iniciar o servidor:', err);
-    process.exit(1);
-});
+module.exports = app;
